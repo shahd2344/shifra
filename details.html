@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details</title>
+<link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <img src="images/logo.png" alt="Shifra Logo" />
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a href="#" class="active">Explore </a>
+          </li>
+          <li>
+            <a href="courses.html">Courses </a>
+          </li>
+          <li>
+            <a href="#">Contact </a>
+          </li>
+          <li>
+            <a href="about.html">About Us </a>
+          </li>
+        </ul>
+        <div class="nav-icons">
+          <img src="images/Notification.png" alt="" />
+          <img src="images/avatar.png" />
+        </div>
+      </div>
+    </nav>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #f7f9fc;
+        color: #1f2937;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      /* HERO */
+      .course-hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 60px 0;
+      }
+
+      .course-hero img {
+        width: 420px;
+        border-radius: 16px;
+      }
+
+      .course-hero h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .course-hero p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #4b5563;
+      }
+
+      /* INSTRUCTOR */
+      .instructor {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 40px;
+      }
+
+      .instructor img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+      }
+
+      /* INFO */
+      .course-info {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .box {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+      }
+
+      .price {
+        font-size: 32px;
+        color: #e63946;
+        font-weight: bold;
+      }
+
+      .enroll-btn {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      /* LISTS */
+      ul {
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 10px;
+      }
+
+      /* REVIEWS */
+      .review {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        margin-bottom: 15px;
+      }
+
+      footer {
+        background: #0a2540;
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+        margin-top: 60px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HERO -->
+      <section class="course-hero">
+        <div>
+          <h1 id="course-title"></h1>
+          <p id="course-desc"></p>
+        </div>
+        <img id="course-img" alt="" />
+      </section>
+
+      <!-- INSTRUCTOR -->
+      <section class="instructor">
+<img src="images/Mask group (5).png" alt="" />
+        <div>
+          <h3 id="instructor-name"></h3>
+          <p id="instructor-info"></p>
+          <p id="instructor-bio"></p>
+        </div>
+      </section>
+
+      <!-- ABOUT + PRICE -->
+      <section class="course-info">
+        <div class="box">
+          <h2>About this course</h2>
+          <p id="course-about"></p>
+
+          <h3>What you'll learn</h3>
+          <ul id="course-learn"></ul>
+        </div>
+
+        <div class="box">
+          <h3>Course Price</h3>
+          <div class="price" id="course-price"></div>
+
+          <p>⭐⭐⭐⭐☆ (50 Students)</p>
+          <ul>
+            <li id="course-lessons"></li>
+            <li id="course-duration"></li>
+            <li id="course-level"></li>
+          </ul>
+
+          <button class="enroll-btn">Enroll Now</button>
+        </div>
+      </section>
+
+      <!-- CURRICULUM -->
+      <section class="box">
+        <h2>Curriculum</h2>
+        <ul id="course-curriculum"></ul>
+      </section>
+
+      <!-- REVIEWS -->
+      <section>
+        <h2>Student Reviews</h2>
+
+        <div class="review">⭐⭐⭐⭐⭐ Amazing and easy to understand</div>
+        <div class="review">⭐⭐⭐⭐⭐ Very practical content</div>
+      </section>
+    </div>
+
+    <footer>
+      <h2>Ready to start your learning journey?</h2>
+      <p>© 2025 Shifra Training Center</p>
+    </footer>
+
+    <script>
+      const courses = {
+        uiux: {
+          title: "UI / UX Fundamentals",
+          desc: "Start your journey in UI and UX design—from research to prototype. Hands-on projects, cutting-edge tools, and expert advice from expert instructors..",
+          img: "images/uxui.png",
+          price: "$55",
+          lessons: "12 Lessons",
+          duration: "6 Hours",
+          level: "Beginner",
+          instructor: {
+            name: "Ahmed Khalil",
+            info: "Senior UI/UX Designer • 8 Years Experience",
+            bio: "Ahmed has worked with startups and global companies designing user-centered products.",
+          },
+          about:
+            "In this course, you will learn to conduct user research, design simple interfaces, create interactive prototypes, and conduct practical usability tests with applied exercises.",
+          curriculum: [
+            "Introduction to UI/UX",
+            "User Research Methods",
+            "Information Architecture",
+            "Visual Design",
+            "Prototyping & Testing",
+          ],
+          learn: [
+            "UX Design Basics",
+            "UI Design with Figma",
+            "Build Interactive Prototypes",
+            "Usability Testing",
+          ],
+        },
+
+        marketing: {
+          title: "Digital Marketing",
+          desc: "Learn modern digital marketing strategies to grow brands.",
+          img: "images/digital.png",
+          price: "$70",
+          lessons: "18 Lessons",
+          duration: "8 Hours",
+          level: "Beginner",
+          instructor: {
+            name: "SHAHD ABU Owda",
+            info: "Senior in Digital Marketing • 6 Years Experience",
+            bio: "Shahd has worked with startups and global companies.",
+          },
+          about: " social media marketing, content and ads.",
+          learn: [
+            "SEO Fundamentals",
+            "Social Media Marketing",
+            "Content Strategy",
+            "Google Ads",
+          ],
+          curriculum: [
+            "Marketing Basics",
+            "SEO",
+            "Social Media",
+            "Paid Ads",
+            "Analytics",
+          ],
+        },
+
+        web: {
+          title: "Web Development",
+          desc: "Build responsive websites using modern technologies.",
+          img: "images/web.png",
+          price: "$65",
+          lessons: "20 Lessons",
+          duration: "10 Hours",
+          level: "Beginner",
+          instructor: {
+            name: "Mostafa",
+            info: "Web Developer with 9 years of experience in building modern, responsive websites and applications using the latest technologies.",
+            bio: "With years of experience in web development, the instructor has contributed to various projects ranging from small websites to large-scale applications. Their goal is to help students build strong foundations and practical skills. has worked with startups and global companies designing user-centered products.",
+          },
+          about: "HTML, CSS, JavaScript and modern frameworks.",
+          learn: [
+            "HTML & CSS",
+            "JavaScript Basics",
+            "Responsive Design",
+            "Web Projects",
+          ],
+          curriculum: [
+            "HTML Basics",
+            "CSS Styling",
+            "JavaScript",
+            "Responsive Layouts",
+          ],
+        },
+
+        cyber: {
+          title: "Cyber Security",
+          desc: "Protect systems and networks from cyber threats.",
+          img: "images/cyber Security.png",
+          price: "$75",
+          lessons: "16 Lessons",
+          duration: "9 Hours",
+          level: "Beginner",
+          instructor: {
+            name: "Sara Moh",
+            info: "Cyber Security Expert with 10 years of experience in network protection, ethical hacking, and system security.",
+            bio: "The instructor has extensive knowledge in protecting systems and networks from cyber threats. They focus on teaching security fundamentals, risk assessment, and best practices to ensure safe digital environments",
+          },
+          about: "Learn ethical hacking and security fundamentals.",
+          learn: [
+            "Security Basics",
+            "Network Security",
+            "Ethical Hacking",
+            "Cyber Threats",
+          ],
+          curriculum: [
+            "Security Intro",
+            "Networks",
+            "Threats",
+            "Protection Methods",
+          ],
+        },
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const courseKey = params.get("course");
+
+      if (courses[courseKey]) {
+        const c = courses[courseKey];
+
+        document.getElementById("course-title").textContent = c.title;
+        document.getElementById("course-desc").textContent = c.desc;
+        document.getElementById("course-img").src = c.img;
+        document.getElementById("course-price").textContent = c.price;
+        document.getElementById("course-about").textContent = c.about;
+        document.getElementById("course-lessons").textContent = c.lessons;
+        document.getElementById("course-duration").textContent = c.duration;
+        document.getElementById("course-level").textContent = c.level;
+
+        document.getElementById("instructor-name").textContent =
+          c.instructor.name;
+        document.getElementById("instructor-info").textContent =
+          c.instructor.info;
+        document.getElementById("instructor-bio").textContent =
+          c.instructor.bio;
+
+        c.learn.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          document.getElementById("course-learn").appendChild(li);
+        });
+
+        c.curriculum.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          document.getElementById("course-curriculum").appendChild(li);
+        });
+      }
+      document.getElementById("instructor-name").textContent =
+        c.instructor.name;
+      document.getElementById("instructor-info").textContent =
+        c.instructor.info;
+      document.getElementById("instructor-bio").textContent = c.instructor.bio;
+    </script>
+  </body>
+</html>

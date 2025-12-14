@@ -1,0 +1,872 @@
+/* --- Global Variables & Reset --- */
+:root {
+  --primary-color: #0d2551; /* Dark Blue from screenshots */
+  --accent-color: #f7b900; /* Yellow/Gold from screenshots */
+  --text-color: #333;
+  --light-bg: #f8f9fa;
+  --white: #ffffff;
+  --font-family: "Poppins", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: #ebf5fa; /* Very light blue tint */
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: rgba(179, 193, 205, 0.578);
+  padding: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+/* --- Navbar --- */
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px; /* مسافة بين الروابط نفسها */
+  margin-right: auto;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-color);
+}
+
+.nav-links i {
+  font-size: 0.7rem;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-avatar {
+  background-color: var(--accent-color);
+  color: var(--white);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+/* --- Hero Section --- */
+.hero {
+  padding: 60px 0;
+  background: rgba(179, 193, 205, 0.578);
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+  color: var(--accent-color);
+}
+
+.hero-content p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #061533;
+}
+
+.hero-image {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  border-radius: 20px; /* Optional styling for image */
+}
+
+/* --- Features Section --- */
+.features {
+  padding: 60px 0;
+  background-color: var(--white);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  text-align: center; /* Icons were left in some, center in others. Center is safer */
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(180deg, #005683 0%, #0189b9 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2));
+  color: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin: 0 auto 20px auto;
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* --- Featured Courses --- */
+.courses {
+  padding: 60px 0;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.course-card {
+  background: var(--white);
+
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.course-img img {
+  width: 100%;
+  height: 200px;
+}
+
+.course-body {
+  padding: 20px;
+  text-align: left;
+}
+
+.course-body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.course-body p {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 20px;
+  margin-right: auto;
+}
+
+.btn-dark {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 8px 25px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  transition: background 0.3s;
+  margin-left: auto;
+  display: block;
+  width: fit-content;
+}
+
+.btn-dark:hover {
+  background-color: #000;
+}
+
+/* --- Why Choose Shifra --- */
+.why-choose {
+  padding: 50px 0;
+  text-align: center;
+}
+
+.reasons-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  align-items: flex-start;
+}
+
+.reason-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.reason-item img {
+  width: 60px;
+  height: 60px; /* ثبات الارتفاع */
+  object-fit: contain;
+}
+
+.badge.yellow {
+  background-color: #dfac04; /* Darker yellow for text readability */
+  color: var(--white);
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 15px;
+}
+
+/* --- cretifications --- */
+.cretifications {
+  padding: 60px 0 80px 0;
+}
+
+.cretifications-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.cretifications-item {
+  width: 180px;
+  text-align: center;
+}
+
+.cretifications-item img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cretifications-item p {
+  font-family: Poppins;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+  leading-trim: NONE;
+  line-height: 150%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+/* --- Footer --- */
+.footer {
+  background: #001b4a; /* Deep Navy Blue */
+  color: var(--white);
+  padding: 60px 0 20px 0;
+  text-align: center;
+}
+
+.footer h2 {
+  color: var(--white);
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+.btn-white {
+  background-color: var(--white);
+  color: var(--primary-color);
+  padding: 12px 40px;
+  border-radius: 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 40px;
+}
+
+.social-links {
+  margin-bottom: 30px;
+}
+
+.social-links a {
+  color: var(--white);
+  font-size: 1.2rem;
+  margin: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0px 2px 2px 0px #00000040;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+  width: 35.875;
+  height: 35.244384765625;
+  angle: 0 deg;
+  opacity: 1;
+}
+
+.social-links a:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+}
+
+.copyright {
+  font-family: Poppins;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 18px;
+  leading-trim: NONE;
+  line-height: 150%;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column-reverse; /* Stack image on top of text on mobile if desired */
+    text-align: center;
+  }
+
+  .nav-links {
+    display: none; /* Simple hiding for mobile, ideally needs a hamburger menu */
+  }
+
+  .reasons-grid {
+    flex-direction: column;
+  }
+} /* --------------------
+ courses
+-------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+}
+
+/* --------------------
+NAVBAR
+-------------------- */
+
+.navbar {
+  width: 1438;
+  height: 121;
+  gap: 675px;
+  angle: 0 deg;
+  opacity: 1;
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 16px;
+  background: #ffffff;
+}
+
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #003c8f;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+}
+
+.nav-links a.active {
+  color: #0060e5dd;
+  font-weight: 600;
+}
+
+.nav-icons {
+  font-size: 20px;
+  display: flex;
+  gap: 15px;
+}
+
+/* ===== HERO SECTION ===== */
+
+.hero {
+  width: 100%;
+  height: 593px;
+  position: relative;
+  text-align: center;
+  margin-top: 0%;
+  padding-top: 0%;
+
+}
+
+.hero-img {
+  width: 100%;
+height: 593px;
+angle: 0 deg;
+opacity: 1;
+  object-fit: cover;
+  border-radius: 30px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* النص تحت الصورة */
+.hero-text {
+  width: 80%;
+  margin: 30px auto;
+  text-align: center;
+font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 48px;
+leading-trim: NONE;
+line-height: 120%;
+letter-spacing: -1.1%;
+
+
+
+}
+
+.hero-text h2 {
+  font-size: 22px;
+  font-weight: 500px;
+  color:  lab(11.12% 11.98 -31.96);
+  line-height: 1.6;
+  margin-bottom: 20px;
+font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 40px;
+leading-trim: NONE;
+line-height: 120%;
+letter-spacing: -1.1%;
+
+}
+.hero-text h6 {
+  
+font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 150%;
+letter-spacing: 0%;
+color: #000;
+}
+
+/* زر البحث */
+.search-btn {
+  padding: 12px 25px;
+  font-size: 16px;
+  background-color: hwb(226 3% 15% / 0.594);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 400;
+  transition: 0.3s ease;
+}
+
+.search-btn:hover {
+  background-color: #001a6e;
+}
+/* ===== FILTER BUTTONS ===== */
+
+.filters-section {
+  width: 100%;
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 10px 20px;
+}
+
+.filter-row {
+
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+
+
+.filter-row label {
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* -------------------- COURSES SECTIONS
+-------------------- */
+
+.section-title {
+  font-family: Poppins;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 40px;
+  line-height: 150%;
+  text-align: left;
+  margin: 40px 0 20px;
+  color: #001B4A;
+}
+
+.courses-section {
+  padding: 20px 0 60px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.course-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+}
+
+.course-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.course-card h3 {
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+.course-info {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  font-size: 16px;
+  color: #f4b400;
+}
+.price {
+  color: #e63946;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* -------------------- FOOTER
+-------------------- */
+
+footer {
+  background: #06225c;
+  color: white;
+  text-align: center;
+  padding: 50px 0;
+  margin-top: 50px;
+}
+
+.register-btn {
+  background: white;
+  color: #06225c;
+  padding: 12px 25px;
+  border: none;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.footer-text {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* --------------------
+RESPONSIVE
+-------------------- */
+
+@media (max-width: 900px) {
+  .hero-courses {
+    width: 90%;
+  }
+
+  .hero-courses h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
+}
+.about h2{ 
+    font-size: 36px;
+  margin-bottom: 16px;
+  text-align: center;
+
+
+  }
+  .about p {
+    font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 18px;
+leading: trim 3px;;
+line-height: 150%;
+letter-spacing: 0%;
+text-align: center;
+  }
+
+/* Mission Vision */
+.mission-vision {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.box h3 {
+ font-family: Poppins;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 30px;
+leading-trim: NONE;
+line-height: 120%;
+letter-spacing: -1.1%;
+
+}
+.box p{
+  font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 150%;
+letter-spacing: 0%;
+
+}
+
+/* Team */
+.team {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.team h2 {
+  margin-bottom: 40px;
+  font-size: 32px;
+}
+
+.team-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.team-card {
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 16px;
+}
+
+.team-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #fff;
+  padding: 25px 40px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+/* CTA */
+.cta {
+  background: #0f2a55;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #fff;
+  color: #0f2a55;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  background: #0f2a55;
+  color: #cbd5f5;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
